@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UART Scope</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <b>▰ &nbsp; Serial communication</b> <span>OFFLINE TOOL</span>
+        </nav>
+        <h1>UART Scope</h1>
+        <p>
+          Encode one byte into a serial frame. Flip bits on the trace to see
+          what the receiver reads and which errors parity misses.
+        </p>
+      </div>
+    </header>
+    <main>
+      <form>
+        <h2>Inputs</h2>
+        <label
+          >Byte (decimal)<input
+            type="number"
+            name="byte"
+            value="65"
+            min="0"
+            max="255"
+            step="1"
+            required /></label
+        ><label
+          >Baud rate<input
+            type="number"
+            name="baud"
+            value="9600"
+            min="1"
+            max="5000000"
+            step="1"
+            required /></label
+        ><label
+          >Parity<select name="mode">
+            <option>Even</option>
+            <option>Odd</option>
+            <option>None</option>
+          </select></label
+        ><label class="wide"
+          >Flipped indices or dash<textarea
+            rows="3"
+            name="flips"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+-</textarea>
+        </label>
+        <div class="row">
+          <button type="reset">Reset example</button
+          ><button class="primary" type="submit">Update</button>
+        </div>
+      </form>
+      <article>
+        <section>
+          <div class="row">
+            <h2>Results</h2>
+            <div>
+              <button id="download" hidden>Save</button>
+              <button id="print">Print</button>
+            </div>
+          </div>
+          <div id="warning" role="alert"></div>
+          <div id="view" aria-live="polite"></div>
+        </section>
+        <section>
+          <h2>Try this</h2>
+          With even parity, flip D0 once to trigger a parity error. Then flip
+          D1. Two changed data bits can pass the parity check even though the
+          decoded byte changed.
+          <details>
+            <summary>Method and limits</summary>
+            <p>
+              The model uses one low start bit, eight data bits sent least
+              significant bit first, optional parity and one high stop bit. It
+              assumes ideal bit timing and a known frame boundary. This is a
+              simulation with no serial port access.
+            </p>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
